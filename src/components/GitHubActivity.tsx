@@ -70,7 +70,7 @@ export function GitHubActivity() {
     >
       <div className="overflow-hidden rounded-[3px] border border-line bg-surface/40">
         <div className="overflow-x-auto px-4 py-3.5 sm:px-5">
-          <div className="min-w-[560px]">
+          <div className="mx-auto w-max min-w-[560px]">
             <div className="relative mb-1.5 ml-7 h-3.5">
               {monthMarkers.map(({ index, label }) => (
                 <span
