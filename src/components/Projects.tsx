@@ -34,6 +34,8 @@ function ExternalLink({
   );
 }
 
+const CLOSE_DELAY_MS = 280;
+
 export function Projects() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,6 +57,11 @@ export function Projects() {
     setActiveIndex(null);
   };
 
+  const scheduleClose = () => {
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => setActiveIndex(null), CLOSE_DELAY_MS);
+  };
+
   useEffect(() => clearCloseTimer, []);
 
   return (
@@ -64,7 +71,7 @@ export function Projects() {
       label="Projetos em destaque"
       aside={`0${projects.length} selecionados`}
     >
-      <div className="divide-y divide-line" onMouseLeave={closeDrawer}>
+      <div className="divide-y divide-line" onMouseLeave={scheduleClose}>
         {projects.map((project, i) => {
           const isOpen = activeIndex === i;
 
@@ -79,7 +86,7 @@ export function Projects() {
                     event.relatedTarget as Node | null
                   )
                 ) {
-                  closeDrawer();
+                  scheduleClose();
                 }
               }}
               onClick={(event) => {
