@@ -11,6 +11,8 @@ export const site = {
   location: "Vargem Grande, Florianópolis, SC",
   status: "Em busca de oportunidade",
   email: "bernardogaussmann@gmail.com",
+  // Replace with a real portrait in /public (e.g. /profile.jpg).
+  photo: "/profile-photo.svg",
   // International format, digits only: 55 + DDD 48 + 99109-3355.
   whatsapp: "5548991093355",
   defaultContactMessage:
@@ -23,6 +25,9 @@ export const site = {
     headline: "Bernardo Gaussmann",
     subtitle: "Desenvolvedor Full Stack · Ciência da Computação",
     focus: "Web · arquitetura · performance",
+    photoLabel: "Esse sou eu",
+    photoCaption:
+      "Recém-formado em Ciência da Computação pela UNISUL, construindo aplicações web e em busca da primeira oportunidade.",
     description:
       "Desenvolvendo aplicações web performantes, escaláveis e focadas em arquitetura sólida. Focado no ecossistema JavaScript/TypeScript, Node.js, React e infraestrutura.",
   },
