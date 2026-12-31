@@ -1,3 +1,7 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
 import { projects } from "@/data/portfolio";
 import { Section } from "./Section";
 
@@ -31,6 +35,8 @@ function ExternalLink({
 }
 
 export function Projects() {
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
   return (
     <Section
       id="projetos"
@@ -38,44 +44,90 @@ export function Projects() {
       label="Projetos em destaque"
       aside={`0${projects.length} selecionados`}
     >
-      <div className="divide-y divide-line">
-        {projects.map((project, i) => (
-          <article
-            key={project.name}
-            className="group relative grid gap-3 py-5 transition-colors hover:bg-elevated/50 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-4"
-          >
-            <span
-              className="absolute top-0 bottom-0 left-0 w-px bg-accent opacity-0 transition-opacity group-hover:opacity-100"
-              aria-hidden="true"
-            />
-            <div className="min-w-0">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-[10px] text-subtle">
-                  0{i + 1}
-                </span>
-                <h3 className="font-display text-base font-semibold tracking-[-0.02em] text-ink sm:text-[17px]">
-                  {project.name}
-                </h3>
+      <div
+        className="divide-y divide-line"
+        onMouseLeave={() => setActiveIndex(null)}
+      >
+        {projects.map((project, i) => {
+          const isOpen = activeIndex === i;
+
+          return (
+            <article
+              key={project.name}
+              onMouseEnter={() => setActiveIndex(i)}
+              onFocus={() => setActiveIndex(i)}
+              onBlur={(event) => {
+                if (
+                  !event.currentTarget.contains(
+                    event.relatedTarget as Node | null
+                  )
+                ) {
+                  setActiveIndex((current) =>
+                    current === i ? null : current
+                  );
+                }
+              }}
+              onClick={(event) => {
+                if ((event.target as HTMLElement).closest("a")) return;
+                setActiveIndex(isOpen ? null : i);
+              }}
+              className="group relative transition-colors hover:bg-elevated/50"
+            >
+              <span
+                className="absolute top-0 bottom-0 left-0 w-px bg-accent opacity-0 transition-opacity group-hover:opacity-100"
+                aria-hidden="true"
+              />
+
+              <div className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-4">
+                <div className="min-w-0">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[10px] text-subtle">
+                      0{i + 1}
+                    </span>
+                    <h3 className="font-display text-base font-semibold tracking-[-0.02em] text-ink sm:text-[17px]">
+                      {project.name}
+                    </h3>
+                  </div>
+                  <p className="mt-1.5 pl-6 text-[13px] leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+                </div>
+
+                <p className="pl-6 font-mono text-[11px] leading-relaxed text-muted sm:pl-0">
+                  {project.stack.join(" · ")}
+                </p>
+
+                <div className="flex items-center gap-5 pl-6 sm:pl-0">
+                  {project.demoUrl ? (
+                    <ExternalLink href={project.demoUrl}>Demo</ExternalLink>
+                  ) : null}
+                  {project.repoUrl ? (
+                    <ExternalLink href={project.repoUrl}>GitHub</ExternalLink>
+                  ) : null}
+                </div>
               </div>
-              <p className="mt-1.5 pl-6 text-[13px] leading-relaxed text-muted">
-                {project.description}
-              </p>
-            </div>
 
-            <p className="pl-6 font-mono text-[11px] leading-relaxed text-muted sm:pl-0">
-              {project.stack.join(" · ")}
-            </p>
-
-            <div className="flex items-center gap-5 pl-6 sm:pl-0">
-              {project.demoUrl ? (
-                <ExternalLink href={project.demoUrl}>Demo</ExternalLink>
-              ) : null}
-              {project.repoUrl ? (
-                <ExternalLink href={project.repoUrl}>GitHub</ExternalLink>
-              ) : null}
-            </div>
-          </article>
-        ))}
+              <div
+                className="grid transition-[grid-template-rows] duration-300 ease-out"
+                style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+                aria-hidden={!isOpen}
+              >
+                <div className="overflow-hidden">
+                  <div className="mb-5 ml-6 overflow-hidden rounded-[4px] border border-line-strong/80 bg-elevated p-1.5">
+                    <Image
+                      src={project.previewImage}
+                      alt={`Prévia de ${project.name}`}
+                      width={1200}
+                      height={480}
+                      unoptimized
+                      className="aspect-[5/2] w-full rounded-[2px] object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </Section>
   );
