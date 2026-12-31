@@ -58,6 +58,7 @@ export function GitHubActivity() {
       id="github"
       index="03"
       label="Atividade no GitHub"
+      compact
       aside={
         <span className="flex items-center gap-3">
           <span className="rounded-[2px] border border-line-strong px-1.5 py-0.5 text-[9px] tracking-[0.12em] text-subtle uppercase">
@@ -68,21 +69,21 @@ export function GitHubActivity() {
       }
     >
       <div className="overflow-hidden rounded-[3px] border border-line bg-surface/40">
-        <div className="overflow-x-auto px-4 py-5 sm:px-6">
-          <div className="min-w-[720px]">
-            <div className="relative mb-2 ml-8 h-4">
+        <div className="overflow-x-auto px-4 py-3.5 sm:px-5">
+          <div className="min-w-[560px]">
+            <div className="relative mb-1.5 ml-7 h-3.5">
               {monthMarkers.map(({ index, label }) => (
                 <span
                   key={`${label}-${index}`}
-                  className="absolute top-0 font-mono text-[10px] text-subtle"
-                  style={{ left: `${index * 13}px` }}
+                  className="absolute top-0 font-mono text-[9px] text-subtle"
+                  style={{ left: `${index * 10}px` }}
                 >
                   {label}
                 </span>
               ))}
             </div>
-            <div className="flex gap-[3px]">
-              <div className="mr-2 flex w-6 flex-col justify-between py-[1px] font-mono text-[9px] text-subtle">
+            <div className="flex gap-[2px]">
+              <div className="mr-2 flex w-5 flex-col justify-between py-[1px] font-mono text-[8px] text-subtle">
                 <span />
                 <span>Seg</span>
                 <span />
@@ -92,18 +93,18 @@ export function GitHubActivity() {
                 <span />
               </div>
               <div
-                className="flex gap-[3px]"
+                className="flex gap-[2px]"
                 role="img"
                 aria-label={`Mapa de contribuições do GitHub: ${githubActivity.contributionsLastYear} contribuições no último ano`}
               >
                 {weeks.map((week, w) => (
-                  <div key={w} className="flex flex-col gap-[3px]">
+                  <div key={w} className="flex flex-col gap-[2px]">
                     {week.map((day) => (
                       <span
                         key={day.date}
                         title={`${day.count} contribuições em ${day.date}`}
                         aria-hidden="true"
-                        className="h-[10px] w-[10px] rounded-[2px] transition-transform hover:scale-125"
+                        className="h-[8px] w-[8px] rounded-[1px] transition-transform hover:scale-125"
                         style={{ backgroundColor: LEVEL_COLORS[day.level] }}
                       />
                     ))}
@@ -116,15 +117,15 @@ export function GitHubActivity() {
 
         <div className="grid divide-y divide-line border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {stats.map((stat) => (
-            <div key={stat.label} className="px-5 py-4 sm:px-6">
-              <span className="font-display text-lg font-semibold text-ink">
+            <div key={stat.label} className="px-4 py-3 sm:px-5">
+              <span className="font-display text-base font-semibold text-ink">
                 {stat.value}
               </span>
-              <span className="ml-2 text-[12px] text-muted">{stat.label}</span>
+              <span className="ml-2 text-[11px] text-muted">{stat.label}</span>
             </div>
           ))}
-          <div className="px-5 py-4 sm:px-6">
-            <span className="font-mono text-[11px] text-muted">
+          <div className="px-4 py-3 sm:px-5">
+            <span className="font-mono text-[10px] text-muted">
               Top:{" "}
               <span className="text-ink">
                 {githubActivity.topLanguages.join(", ")}
