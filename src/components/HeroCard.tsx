@@ -100,6 +100,7 @@ function PhotoSlide() {
 export function HeroCard() {
   const [slide, setSlide] = useState<Slide>("profile");
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [rainConfig, setRainConfig] = useState<RainConfig>({
     duration: RAIN_DURATION_MS,
     swapAt: SWAP_AT_MS,
@@ -142,6 +143,9 @@ export function HeroCard() {
   }, []);
 
   useEffect(() => {
+    setReducedMotion(
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
     const interval = setInterval(() => startTransition(false), SLIDE_INTERVAL_MS);
     return () => clearInterval(interval);
   }, [startTransition]);
@@ -292,12 +296,15 @@ export function HeroCard() {
             </span>
           </div>
 
-          {isTransitioning ? (
+          {isTransitioning && !reducedMotion ? (
             <div
               aria-hidden="true"
-              className="animate-card-veil pointer-events-none absolute inset-0 z-10 bg-bg"
+              className="animate-card-veil pointer-events-none absolute inset-0 z-10"
               style={
-                { "--veil-duration": `${rainConfig.duration}ms` } as CSSProperties
+                {
+                  backgroundColor: "var(--color-bg)",
+                  "--veil-duration": `${rainConfig.duration}ms`,
+                } as CSSProperties
               }
             />
           ) : null}
