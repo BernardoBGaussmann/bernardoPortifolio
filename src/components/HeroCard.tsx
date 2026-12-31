@@ -7,11 +7,14 @@ import { site } from "@/data/portfolio";
 const SLIDE_INTERVAL_MS = 20000;
 const RAIN_DURATION_MS = 1600;
 const SWAP_AT_MS = 800;
+const FAST_RAIN_DURATION_MS = 750;
+const FAST_SWAP_AT_MS = 340;
 const FONT_SIZE = 12;
 const GLYPHS =
   "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/{}[]";
 
 type Slide = "profile" | "photo";
+type RainConfig = { duration: number; swapAt: number; fast: boolean };
 
 function WindowChrome({ title }: { title: string }) {
   return (
@@ -95,21 +98,36 @@ function PhotoSlide() {
 export function HeroCard() {
   const [slide, setSlide] = useState<Slide>("profile");
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [rainConfig, setRainConfig] = useState<RainConfig>({
+    duration: RAIN_DURATION_MS,
+    swapAt: SWAP_AT_MS,
+    fast: false,
+  });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isTransitioningRef = useRef(false);
   const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const startTransition = useCallback(() => {
+  const startTransition = useCallback((fast = false) => {
     if (isTransitioningRef.current) return;
     isTransitioningRef.current = true;
+
+    const config: RainConfig = fast
+      ? {
+          duration: FAST_RAIN_DURATION_MS,
+          swapAt: FAST_SWAP_AT_MS,
+          fast: true,
+        }
+      : { duration: RAIN_DURATION_MS, swapAt: SWAP_AT_MS, fast: false };
+
+    setRainConfig(config);
     setIsTransitioning(true);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     swapTimerRef.current = setTimeout(
       () => setSlide((current) => (current === "profile" ? "photo" : "profile")),
-      reduced ? 0 : SWAP_AT_MS
+      reduced ? 0 : config.swapAt
     );
 
     endTimerRef.current = setTimeout(
@@ -117,12 +135,12 @@ export function HeroCard() {
         isTransitioningRef.current = false;
         setIsTransitioning(false);
       },
-      reduced ? 200 : RAIN_DURATION_MS
+      reduced ? 200 : config.duration
     );
   }, []);
 
   useEffect(() => {
-    const interval = setInterval(startTransition, SLIDE_INTERVAL_MS);
+    const interval = setInterval(() => startTransition(false), SLIDE_INTERVAL_MS);
     return () => clearInterval(interval);
   }, [startTransition]);
 
@@ -159,7 +177,7 @@ export function HeroCard() {
     let frame = 0;
 
     const render = (now: number) => {
-      const progress = Math.min(1, (now - started) / RAIN_DURATION_MS);
+      const progress = Math.min(1, (now - started) / rainConfig.duration);
       const envelope = Math.min(1, progress / 0.18, (1 - progress) / 0.25);
 
       ctx.fillStyle = "rgba(8, 9, 11, 0.24)";
@@ -182,7 +200,8 @@ export function HeroCard() {
         }
 
         if (y > height && Math.random() > 0.975) drops[i] = 0;
-        drops[i] += 0.7 + Math.random() * 0.6;
+        drops[i] +=
+          (0.7 + Math.random() * 0.6) * (rainConfig.fast ? 2.2 : 1);
       }
 
       if (progress < 1) frame = requestAnimationFrame(render);
@@ -194,7 +213,7 @@ export function HeroCard() {
       cancelAnimationFrame(frame);
       ctx.clearRect(0, 0, width, height);
     };
-  }, [isTransitioning]);
+  }, [isTransitioning, rainConfig]);
 
   return (
     <div className="relative flex h-64 items-center justify-center p-6 sm:p-10 lg:h-full lg:min-h-[520px]">
@@ -206,11 +225,11 @@ export function HeroCard() {
           role="button"
           tabIndex={0}
           aria-label="Alternar card do perfil"
-          onClick={startTransition}
+          onClick={() => startTransition(true)}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
-              startTransition();
+              startTransition(true);
             }
           }}
           className="relative cursor-pointer overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm"
