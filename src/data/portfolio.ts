@@ -1,6 +1,7 @@
 /**
- * Placeholder content for the first visual iteration.
- * All names, projects, metrics and links below are mock data.
+ * Portfolio content.
+ * Personal details, location, education and links are real;
+ * projects and preview images are still placeholders.
  */
 
 export const site = {
