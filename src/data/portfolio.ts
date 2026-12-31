@@ -1,0 +1,139 @@
+/**
+ * Placeholder content for the first visual iteration.
+ * All names, projects, metrics and links below are mock data.
+ */
+
+export const site = {
+  name: "Bernardo Gaussmann",
+  role: "Desenvolvedor Full Stack",
+  domain: "bernardogaussmann.com.br",
+  location: "Florianópolis, SC, Brasil",
+  availability: "Disponível para projetos",
+  email: "bernardogaussmann@gmail.com",
+  githubHandle: "@BernardoBGaussmann",
+  githubUrl: "https://github.com/BernardoBGaussmann",
+  linkedinUrl: "https://linkedin.com/in/bernardogaussmann",
+  hero: {
+    greeting: "Olá, eu sou",
+    headline: "Bernardo Gaussmann",
+    subtitle: "Desenvolvedor Full Stack · Ciência da Computação",
+    description:
+      "Desenvolvendo aplicações web performantes, escaláveis e focadas em arquitetura sólida. Focado no ecossistema JavaScript/TypeScript, Node.js, React e infraestrutura.",
+  },
+} as const;
+
+export type Project = {
+  name: string;
+  description: string;
+  stack: string[];
+  demoUrl?: string;
+  repoUrl?: string;
+};
+
+export const projects: Project[] = [
+  {
+    name: "watchmods-ecommerce",
+    description: "E-commerce completo para modding e customização de relógios.",
+    stack: ["React", "Vite", "Fastify", "Supabase", "PostgreSQL"],
+    demoUrl: "https://example.com/watchmods",
+    repoUrl: "https://github.com/BernardoBGaussmann/watchmods-ecommerce",
+  },
+  {
+    name: "NetPulse",
+    description: "Monitor de latência e estabilidade de rede em tempo real.",
+    stack: ["JavaScript", "Fetch API", "Tailwind CSS", "Chart.js"],
+    demoUrl: "https://example.com/netpulse",
+    repoUrl: "https://github.com/BernardoBGaussmann/NetPulse",
+  },
+  {
+    name: "inventoryManagementSystem",
+    description: "Sistema de gestão e controle de estoque com dashboard.",
+    stack: ["Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
+    demoUrl: "https://example.com/inventory",
+    repoUrl: "https://github.com/BernardoBGaussmann/inventoryManagementSystem",
+  },
+];
+
+export type Experience = {
+  role: string;
+  company: string;
+  period: string;
+  summary: string;
+};
+
+export const experience: Experience[] = [
+  {
+    role: "Desenvolvedor Full Stack",
+    company: "Empresa de Exemplo",
+    period: "2024 — Atual",
+    summary:
+      "Atuação em arquitetura e desenvolvimento de aplicações web, APIs e integrações com foco em performance e escalabilidade.",
+  },
+  {
+    role: "Estagiário de Desenvolvimento",
+    company: "Outra Empresa",
+    period: "2022 — 2024",
+    summary:
+      "Desenvolvimento de interfaces e serviços backend, automação de processos e apoio à infraestrutura de deploy.",
+  },
+];
+
+export type Education = {
+  course: string;
+  institution: string;
+  period: string;
+};
+
+export const education: Education[] = [
+  {
+    course: "Ciência da Computação",
+    institution: "Universidade Exemplo",
+    period: "2020 — 2024",
+  },
+];
+
+export type ContributionDay = {
+  date: string;
+  level: 0 | 1 | 2 | 3 | 4;
+  count: number;
+};
+
+export const githubActivity = {
+  handle: "@BernardoBGaussmann",
+  contributionsLastYear: 1428,
+  publicRepos: 16,
+  topLanguages: ["TypeScript", "JavaScript", "Rust", "Node.js"],
+};
+
+// Deterministic mock heatmap: 53 weeks x 7 days, seeded so the layout is stable.
+export function getMockContributionWeeks(): ContributionDay[][] {
+  let seed = 2026;
+  const next = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  const end = new Date(Date.UTC(2026, 11, 31));
+  end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()));
+
+  const weeks: ContributionDay[][] = [];
+  for (let w = 0; w < 53; w++) {
+    const week: ContributionDay[] = [];
+    for (let d = 0; d < 7; d++) {
+      const offset = (52 - w) * 7 + (6 - d);
+      const date = new Date(end);
+      date.setUTCDate(end.getUTCDate() - offset);
+
+      const r = next();
+      const level: ContributionDay["level"] =
+        r > 0.93 ? 4 : r > 0.75 ? 3 : r > 0.52 ? 2 : r > 0.28 ? 1 : 0;
+      week.push({
+        date: date.toISOString().slice(0, 10),
+        level,
+        count: level === 0 ? 0 : level * 3 + Math.floor(next() * 3),
+      });
+    }
+    weeks.push(week);
+  }
+  return weeks;
+}
