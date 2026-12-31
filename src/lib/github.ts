@@ -99,15 +99,21 @@ export async function getGitHubActivity(): Promise<GitHubActivityData | null> {
     const calendar = user?.contributionsCollection?.contributionCalendar;
     if (!calendar) return null;
 
+    // GitHub returns a 1-year window starting at `from`, so the months we
+    // want are at the beginning; trailing days beyond today are still empty.
+    const today = new Date().toISOString().slice(0, 10);
     const weeks: ContributionDay[][] = calendar.weeks
-      .slice(-WEEK_COUNT)
+      .slice(0, WEEK_COUNT)
       .map((week) =>
-        week.contributionDays.map((day) => ({
-          date: day.date,
-          count: day.contributionCount,
-          level: toLevel(day.contributionCount),
-        }))
-      );
+        week.contributionDays
+          .filter((day) => day.date <= today)
+          .map((day) => ({
+            date: day.date,
+            count: day.contributionCount,
+            level: toLevel(day.contributionCount),
+          }))
+      )
+      .filter((week) => week.length > 0);
 
     if (weeks.length === 0) return null;
 
