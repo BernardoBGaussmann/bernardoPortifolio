@@ -60,28 +60,30 @@ function PhotoSlide() {
   return (
     <div className="flex min-h-[248px] flex-col">
       <WindowChrome title="perfil · sobre mim" />
-      <div className="relative flex flex-1 overflow-hidden">
-        <Image
-          src={site.photo}
-          alt={`Foto de ${site.name}`}
-          width={600}
-          height={600}
-          unoptimized
-          className="absolute inset-0 h-full w-full object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/55 to-transparent" />
-        <div className="relative mt-auto p-4">
-          <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
+      <div className="flex flex-1 overflow-hidden">
+        <div className="relative w-[140px] shrink-0 overflow-hidden border-r border-line">
+          <Image
+            src={site.photo}
+            alt={`Foto de ${site.name}`}
+            width={1254}
+            height={1254}
+            unoptimized
+            className="h-full w-full object-cover object-[50%_20%]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent to-surface/35" />
+        </div>
+        <div className="flex flex-1 flex-col justify-center gap-2 p-4">
+          <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-accent uppercase">
             <span
               className="h-1.5 w-1.5 rounded-full bg-accent"
               aria-hidden="true"
             />
             {site.hero.photoLabel}
           </p>
-          <p className="mt-1.5 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
+          <p className="font-display text-[17px] font-semibold tracking-[-0.02em] text-ink">
             {site.name}
           </p>
-          <p className="mt-1 max-w-[42ch] text-[11px] leading-relaxed text-muted">
+          <p className="text-[11px] leading-relaxed text-muted">
             {site.hero.photoCaption}
           </p>
         </div>
