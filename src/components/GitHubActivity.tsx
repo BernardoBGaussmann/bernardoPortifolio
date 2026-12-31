@@ -1,4 +1,4 @@
-import { getMockContributionWeeks, githubActivity } from "@/data/portfolio";
+import type { GitHubActivityData } from "@/data/portfolio";
 import { Section } from "./Section";
 
 const MONTHS = [
@@ -24,8 +24,9 @@ const LEVEL_COLORS = [
   "#c8f57d",
 ];
 
-export function GitHubActivity() {
-  const weeks = getMockContributionWeeks(26);
+export function GitHubActivity({ activity }: { activity: GitHubActivityData }) {
+  const weeks = activity.weeks;
+  const endYear = Number(weeks[weeks.length - 1][6].date.slice(0, 4));
 
   const monthMarkers = weeks
     .map((week, index) => {
@@ -36,19 +37,17 @@ export function GitHubActivity() {
         month: Number(midweek.slice(5, 7)) - 1,
       };
     })
-    .filter(({ year }) => year === 2026)
+    .filter(({ year }) => year === endYear)
     .filter(({ index, month }, i, all) => i === 0 || month !== all[i - 1].month)
     .map(({ index, month }) => ({ index, label: MONTHS[month] }));
 
   const stats = [
     {
-      value: new Intl.NumberFormat("pt-BR").format(
-        githubActivity.contributionsLastSixMonths
-      ),
+      value: new Intl.NumberFormat("pt-BR").format(activity.contributions),
       label: "contribuições nos últimos 6 meses",
     },
     {
-      value: String(githubActivity.publicRepos),
+      value: String(activity.publicRepos),
       label: "Repositórios Públicos",
     },
   ];
@@ -60,10 +59,12 @@ export function GitHubActivity() {
       label="Atividade no GitHub"
       aside={
         <span className="flex items-center gap-3">
-          <span className="rounded-[2px] border border-line-strong px-1.5 py-0.5 text-[9px] tracking-[0.12em] text-subtle uppercase">
-            mock
-          </span>
-          {githubActivity.handle}
+          {activity.isMock ? (
+            <span className="rounded-[2px] border border-line-strong px-1.5 py-0.5 text-[9px] tracking-[0.12em] text-subtle uppercase">
+              mock
+            </span>
+          ) : null}
+          {activity.handle}
         </span>
       }
     >
@@ -77,10 +78,10 @@ export function GitHubActivity() {
             Últimos 6 meses
           </p>
           <h3 className="mt-4 font-display text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
-            {githubActivity.title}
+            {activity.title}
           </h3>
           <p className="mt-3 max-w-[42ch] text-[13px] leading-[1.75] text-muted">
-            {githubActivity.description}
+            {activity.description}
           </p>
 
           <div className="mt-6 flex items-center gap-2 font-mono text-[10px] text-subtle">
@@ -100,7 +101,7 @@ export function GitHubActivity() {
             Principais linguagens
           </p>
           <div className="mt-2.5 flex flex-wrap gap-2">
-            {githubActivity.topLanguages.map((language) => (
+            {activity.topLanguages.map((language) => (
               <span
                 key={language}
                 className="rounded-[2px] border border-line-strong px-2 py-1 font-mono text-[10px] text-muted"
@@ -138,7 +139,7 @@ export function GitHubActivity() {
                 <div
                   className="flex gap-[3px]"
                   role="img"
-                  aria-label={`Mapa de contribuições do GitHub nos últimos 6 meses: ${githubActivity.contributionsLastSixMonths} contribuições`}
+                  aria-label={`Mapa de contribuições do GitHub nos últimos 6 meses: ${activity.contributions} contribuições`}
                 >
                   {weeks.map((week, w) => (
                     <div key={w} className="flex flex-col gap-[3px]">
