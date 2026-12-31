@@ -103,18 +103,26 @@ export type ContributionDay = {
   count: number;
 };
 
-export const githubActivity = {
+export type GitHubActivityData = {
+  handle: string;
+  title: string;
+  description: string;
+  weeks: ContributionDay[][];
+  contributions: number;
+  publicRepos: number;
+  topLanguages: string[];
+  isMock: boolean;
+};
+
+export const githubActivityCopy = {
   handle: "@BernardoBGaussmann",
   title: "Código em movimento.",
   description:
     "Um registro dos últimos 6 meses de contribuições: commits, revisões e experimentos. Mais do que números, um retrato do ritmo de quem gosta de construir e melhorar todo dia.",
-  contributionsLastSixMonths: 742,
-  publicRepos: 16,
-  topLanguages: ["TypeScript", "JavaScript", "Rust", "Node.js"],
 };
 
 // Deterministic mock heatmap: 53 weeks x 7 days, seeded so the layout is stable.
-export function getMockContributionWeeks(weekCount = 53): ContributionDay[][] {
+function getMockContributionWeeks(weekCount = 26): ContributionDay[][] {
   let seed = 2026;
   const next = () => {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -144,4 +152,16 @@ export function getMockContributionWeeks(weekCount = 53): ContributionDay[][] {
     weeks.push(week);
   }
   return weeks.slice(-weekCount);
+}
+
+export function getMockGitHubActivity(): GitHubActivityData {
+  const weeks = getMockContributionWeeks();
+  return {
+    ...githubActivityCopy,
+    weeks,
+    contributions: weeks.flat().reduce((total, day) => total + day.count, 0),
+    publicRepos: 16,
+    topLanguages: ["TypeScript", "JavaScript", "Rust", "Node.js"],
+    isMock: true,
+  };
 }
