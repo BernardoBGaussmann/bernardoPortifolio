@@ -21,7 +21,7 @@ function TerminalShowcase() {
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-70" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
 
-      <div className="relative w-full max-w-[360px]">
+      <div className="relative flex w-full max-w-[360px] flex-col">
         <div className="overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm">
           <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
             <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -57,7 +57,7 @@ function TerminalShowcase() {
           </div>
         </div>
 
-        <div className="absolute -right-3 -bottom-5 hidden w-44 rounded-md border border-line-strong/70 bg-elevated/95 p-3 backdrop-blur-sm sm:block">
+        <div className="-mt-3 ml-auto hidden w-44 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:block">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
               status
