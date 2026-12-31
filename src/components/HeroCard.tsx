@@ -149,9 +149,34 @@ export function HeroCard() {
     setReducedMotion(
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
-    const interval = setInterval(() => startTransition(false), SLIDE_INTERVAL_MS);
-    return () => clearInterval(interval);
-  }, [startTransition]);
+  }, []);
+
+  useEffect(() => {
+    if (isHovered) return;
+    let last = performance.now();
+    let raf = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(100, now - last);
+      last = now;
+      remainingRef.current = Math.max(0, remainingRef.current - dt);
+
+      const progress = 1 - remainingRef.current / SLIDE_INTERVAL_MS;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+
+      if (remainingRef.current <= 0 && !isTransitioningRef.current) {
+        startTransition(false);
+        return;
+      }
+
+      raf = requestAnimationFrame(tick);
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [isHovered, startTransition]);
 
   useEffect(
     () => () => {
