@@ -26,8 +26,19 @@ npm run start
 - `src/components/` — `Header`, `Hero`, `Projects`, `Experience`, `GitHubActivity`, `Contact`, `Footer` e o primitive `Section`.
 - `src/app/globals.css` — tokens de cor, fontes, grade de fundo, brilhos e utilitários.
 
+## Atualizar o heatmap do GitHub
+
+A seção de atividade lê dados reais do GitHub em `src/lib/github.ts` (GraphQL, numa única consulta: contribuições dos últimos 6 meses, total de repositórios públicos e linguagens mais usadas). O resultado fica em cache por 1 hora (`revalidate: 3600`) e é atualizado automaticamente em produção.
+
+Para ativar:
+
+1. Crie um token em **GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)** com o escopo `read:user` (somente leitura; não marque escopos de escrita).
+2. Localmente, crie `.env.local` na raiz com `GITHUB_TOKEN=seu_token` (e opcionalmente `GITHUB_LOGIN=seu_usuario`), depois reinicie o servidor.
+3. Na Vercel, adicione `GITHUB_TOKEN` em **Project Settings → Environment Variables** e faça um redeploy.
+
+Sem `GITHUB_TOKEN`, ou se a API falhar, a página continua funcionando com os dados mockados e o selo `MOCK` — nunca quebra o build. O token nunca é enviado ao browser (a busca acontece num Server Component).
+
 ## Próximos passos
 
-1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais.
-2. Conectar a seção de atividade do GitHub à API (REST pública para repositórios/linguagens; GraphQL com `GITHUB_TOKEN` para o heatmap de contribuições), com fallback caso o token não esteja disponível.
-3. Ajustar tipografia, cores e hierarquia a partir da versão visual.
+1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (nome, bio, projetos, experiência, formação e `previewImage` de cada projeto).
+2. Ajustar tipografia, cores e hierarquia a partir da versão visual.
