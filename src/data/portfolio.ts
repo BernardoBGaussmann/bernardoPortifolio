@@ -100,13 +100,16 @@ export type ContributionDay = {
 
 export const githubActivity = {
   handle: "@BernardoBGaussmann",
-  contributionsLastYear: 1428,
+  title: "Código em movimento.",
+  description:
+    "Um registro dos últimos 6 meses de contribuições: commits, revisões e experimentos. Mais do que números, um retrato do ritmo de quem gosta de construir e melhorar todo dia.",
+  contributionsLastSixMonths: 742,
   publicRepos: 16,
   topLanguages: ["TypeScript", "JavaScript", "Rust", "Node.js"],
 };
 
 // Deterministic mock heatmap: 53 weeks x 7 days, seeded so the layout is stable.
-export function getMockContributionWeeks(): ContributionDay[][] {
+export function getMockContributionWeeks(weekCount = 53): ContributionDay[][] {
   let seed = 2026;
   const next = () => {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
@@ -135,5 +138,5 @@ export function getMockContributionWeeks(): ContributionDay[][] {
     }
     weeks.push(week);
   }
-  return weeks;
+  return weeks.slice(-weekCount);
 }
