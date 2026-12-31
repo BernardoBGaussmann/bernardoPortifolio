@@ -114,9 +114,18 @@ export function HeroCard() {
   const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const startTransition = useCallback((fast = false) => {
-    if (isTransitioningRef.current) return;
-    isTransitioningRef.current = true;
+  const resetCountdown = useCallback(() => {
+    remainingRef.current = SLIDE_INTERVAL_MS;
+    if (progressRef.current) {
+      progressRef.current.style.transform = "scaleX(0)";
+    }
+  }, []);
+
+  const startTransition = useCallback(
+    (fast = false) => {
+      if (isTransitioningRef.current) return;
+      if (!fast) resetCountdown();
+      isTransitioningRef.current = true;
 
     const config: RainConfig = fast
       ? {
@@ -136,14 +145,16 @@ export function HeroCard() {
       reduced ? 0 : config.swapAt
     );
 
-    endTimerRef.current = setTimeout(
-      () => {
-        isTransitioningRef.current = false;
-        setIsTransitioning(false);
-      },
-      reduced ? 200 : config.duration
-    );
-  }, []);
+      endTimerRef.current = setTimeout(
+        () => {
+          isTransitioningRef.current = false;
+          setIsTransitioning(false);
+        },
+        reduced ? 200 : config.duration
+      );
+    },
+    [resetCountdown]
+  );
 
   useEffect(() => {
     setReducedMotion(
@@ -270,10 +281,16 @@ export function HeroCard() {
           role="button"
           tabIndex={0}
           aria-label="Alternar card do perfil"
-          onClick={() => startTransition(true)}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onClick={() => {
+            resetCountdown();
+            startTransition(true);
+          }}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
+              resetCountdown();
               startTransition(true);
             }
           }}
