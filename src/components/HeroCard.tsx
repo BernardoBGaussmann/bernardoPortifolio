@@ -117,7 +117,7 @@ export function HeroCard() {
   const resetCountdown = useCallback(() => {
     remainingRef.current = SLIDE_INTERVAL_MS;
     if (progressRef.current) {
-      progressRef.current.style.transform = "scaleX(0)";
+      progressRef.current.style.width = "0%";
     }
   }, []);
 
@@ -174,7 +174,7 @@ export function HeroCard() {
 
       const progress = 1 - remainingRef.current / SLIDE_INTERVAL_MS;
       if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${progress})`;
+        progressRef.current.style.width = `${progress * 100}%`;
       }
 
       if (remainingRef.current <= 0 && !isTransitioningRef.current) {
