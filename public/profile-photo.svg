@@ -8,22 +8,22 @@
       <stop offset="100%" stop-color="#c8f57d" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="figure" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2b3037"/>
-      <stop offset="100%" stop-color="#111418"/>
+      <stop offset="0%" stop-color="#5b6672"/>
+      <stop offset="100%" stop-color="#2a3038"/>
     </linearGradient>
   </defs>
 
-  <rect width="600" height="600" fill="#0c0e11"/>
+  <rect width="600" height="600" fill="#101318"/>
   <rect width="600" height="600" fill="url(#grid)"/>
   <rect width="600" height="600" fill="url(#glow)"/>
 
-  <g fill="url(#figure)" stroke="#3d443c" stroke-width="2">
+  <g fill="url(#figure)" stroke="#6b7a5c" stroke-width="2">
     <circle cx="300" cy="228" r="78"/>
     <path d="M148 500c0-84 68-152 152-152s152 68 152 152v100H148V500Z"/>
   </g>
 
-  <circle cx="300" cy="228" r="78" fill="none" stroke="#c8f57d" stroke-opacity="0.35" stroke-width="1.5"/>
-  <path d="M148 500c0-84 68-152 152-152s152 68 152 152" fill="none" stroke="#c8f57d" stroke-opacity="0.25" stroke-width="1.5"/>
+  <circle cx="300" cy="228" r="78" fill="none" stroke="#c8f57d" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M148 500c0-84 68-152 152-152s152 68 152 152" fill="none" stroke="#c8f57d" stroke-opacity="0.45" stroke-width="2"/>
 
   <rect x="0" y="520" width="600" height="80" fill="#08090b" fill-opacity="0.85"/>
   <text x="300" y="558" text-anchor="middle" fill="#f4f5f6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" letter-spacing="3">SUA FOTO AQUI</text>
