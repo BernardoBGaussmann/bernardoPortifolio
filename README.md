@@ -48,5 +48,5 @@ O card à direita alterna a cada 20 segundos entre a ficha técnica e um card co
 
 ## Próximos passos
 
-1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (projetos e `previewImage` de cada projeto) e trocar `public/profile-photo.svg` por sua foto.
+1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (projetos e `previewImage` de cada projeto).
 2. Ajustar tipografia, cores e hierarquia a partir da versão visual.
