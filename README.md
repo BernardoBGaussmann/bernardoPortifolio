@@ -42,7 +42,11 @@ Sem `GITHUB_TOKEN`, ou se a API falhar, a página continua funcionando com os da
 
 Abre um modal com campo de mensagem e dois atalhos: `mailto:` para e-mail e `wa.me` para WhatsApp (com DDI + DDD + número em `site.whatsapp` em `src/data/portfolio.ts`). Se o campo estiver vazio, ambos usam `site.defaultContactMessage`.
 
+## Card animado do hero
+
+O card à direita alterna a cada 20 segundos entre a ficha técnica e um card com foto + texto ("Esse sou eu"), com uma transição de chuva de caracteres estilo Matrix (`src/components/HeroCard.tsx`). É possível clicar no card para alternar na hora; quem prefere movimento reduzido vê apenas o crossfade. Para usar sua foto, coloque o arquivo em `public/` e atualize `site.photo` em `src/data/portfolio.ts`.
+
 ## Próximos passos
 
-1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (projetos e `previewImage` de cada projeto).
+1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (projetos e `previewImage` de cada projeto) e trocar `public/profile-photo.svg` por sua foto.
 2. Ajustar tipografia, cores e hierarquia a partir da versão visual.
