@@ -26,17 +26,25 @@ const LEVEL_COLORS = [
 
 export function GitHubActivity({ activity }: { activity: GitHubActivityData }) {
   const weeks = activity.weeks;
-  const endYear = Number(weeks[weeks.length - 1][6].date.slice(0, 4));
+  const allDays = weeks.flat();
+  const endYear = Number(
+    allDays[allDays.length - 1]?.date.slice(0, 4) ??
+      new Date().getUTCFullYear()
+  );
 
   const monthMarkers = weeks
     .map((week, index) => {
-      const midweek = week[3].date;
+      const midweek = week[Math.min(3, week.length - 1)]?.date;
+      if (!midweek) return null;
       return {
         index,
         year: Number(midweek.slice(0, 4)),
         month: Number(midweek.slice(5, 7)) - 1,
       };
     })
+    .filter((marker): marker is { index: number; year: number; month: number } =>
+      marker !== null
+    )
     .filter(({ year }) => year === endYear)
     .filter(({ index, month }, i, all) => i === 0 || month !== all[i - 1].month)
     .map(({ index, month }) => ({ index, label: MONTHS[month] }));
