@@ -27,6 +27,7 @@ export type Project = {
   name: string;
   description: string;
   stack: string[];
+  previewImage: string;
   demoUrl?: string;
   repoUrl?: string;
 };
@@ -36,6 +37,7 @@ export const projects: Project[] = [
     name: "watchmods-ecommerce",
     description: "E-commerce completo para modding e customização de relógios.",
     stack: ["React", "Vite", "Fastify", "Supabase", "PostgreSQL"],
+    previewImage: "/projects/placeholder.svg",
     demoUrl: "https://example.com/watchmods",
     repoUrl: "https://github.com/BernardoBGaussmann/watchmods-ecommerce",
   },
@@ -43,6 +45,7 @@ export const projects: Project[] = [
     name: "NetPulse",
     description: "Monitor de latência e estabilidade de rede em tempo real.",
     stack: ["JavaScript", "Fetch API", "Tailwind CSS", "Chart.js"],
+    previewImage: "/projects/placeholder.svg",
     demoUrl: "https://example.com/netpulse",
     repoUrl: "https://github.com/BernardoBGaussmann/NetPulse",
   },
@@ -50,6 +53,7 @@ export const projects: Project[] = [
     name: "inventoryManagementSystem",
     description: "Sistema de gestão e controle de estoque com dashboard.",
     stack: ["Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
+    previewImage: "/projects/placeholder.svg",
     demoUrl: "https://example.com/inventory",
     repoUrl: "https://github.com/BernardoBGaussmann/inventoryManagementSystem",
   },
