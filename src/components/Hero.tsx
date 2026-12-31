@@ -1,4 +1,5 @@
 import { site } from "@/data/portfolio";
+import { ContactDialog } from "./ContactDialog";
 
 function ArrowUpRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -113,12 +114,7 @@ export function Hero() {
                 Ver Projetos
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <a
-                href="#contato"
-                className="inline-flex items-center rounded-[3px] border border-line-strong px-5 py-2.5 text-[13px] font-medium text-ink transition-colors hover:border-accent/60 hover:bg-elevated"
-              >
-                Falar Comigo
-              </a>
+              <ContactDialog />
               <div className="ml-1 flex items-center gap-2">
                 <a
                   href={site.githubUrl}
