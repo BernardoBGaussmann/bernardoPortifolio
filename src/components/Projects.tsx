@@ -137,14 +137,35 @@ export function Projects() {
               >
                 <div className="overflow-hidden">
                   <div className="mb-5 ml-6 overflow-hidden rounded-[4px] border border-line-strong/80 bg-elevated p-1.5">
-                    <Image
-                      src={project.previewImage}
-                      alt={`Prévia de ${project.name}`}
-                      width={1200}
-                      height={480}
-                      unoptimized
-                      className="aspect-[5/2] w-full rounded-[2px] object-cover"
-                    />
+                    {project.previewImage ? (
+                      <Image
+                        src={project.previewImage}
+                        alt={`Prévia de ${project.name}`}
+                        width={1200}
+                        height={480}
+                        unoptimized
+                        className="aspect-[5/2] w-full rounded-[2px] object-cover"
+                      />
+                    ) : project.previewText ? (
+                      <div className="grid-backdrop rounded-[2px] px-5 py-5 sm:px-7 sm:py-6">
+                        <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-accent uppercase">
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-accent"
+                            aria-hidden="true"
+                          />
+                          Sobre o projeto
+                        </p>
+                        <p className="mt-3 max-w-[85ch] text-[13px] leading-[1.75] text-muted">
+                          {project.previewText}
+                        </p>
+                        {project.repoUrl ? (
+                          <p className="mt-3 font-mono text-[10px] text-subtle">
+                            Resumo do README ·{" "}
+                            {project.repoUrl.replace(/^https?:\/\/(www\.)?/, "")}
+                          </p>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               </div>
