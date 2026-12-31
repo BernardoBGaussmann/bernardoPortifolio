@@ -1,0 +1,285 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { site } from "@/data/portfolio";
+
+const SLIDE_INTERVAL_MS = 20000;
+const RAIN_DURATION_MS = 1600;
+const SWAP_AT_MS = 800;
+const FONT_SIZE = 12;
+const GLYPHS =
+  "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/{}[]";
+
+type Slide = "profile" | "photo";
+
+function WindowChrome({ title }: { title: string }) {
+  return (
+    <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="h-2 w-2 rounded-full bg-line-strong" />
+        <span className="h-2 w-2 rounded-full bg-line-strong" />
+        <span className="h-2 w-2 rounded-full bg-line-strong" />
+      </div>
+      <span className="font-mono text-[10px] text-subtle">{title}</span>
+    </div>
+  );
+}
+
+function ProfileSlide() {
+  const rows = [
+    { label: "nome", value: site.name },
+    { label: "atuação", value: site.role },
+    { label: "foco", value: site.hero.focus },
+    { label: "base", value: site.location },
+    { label: "status", value: site.status.toLowerCase() },
+  ];
+
+  return (
+    <div className="flex min-h-[248px] flex-col">
+      <WindowChrome title="perfil · ficha técnica" />
+      <div className="px-4 py-4 font-mono text-[11px]">
+        <p className="mb-3 flex items-center gap-1.5 text-accent" aria-hidden="true">
+          <span>&gt;</span>
+          <span className="animate-caret inline-block h-3.5 w-1.5 bg-accent" />
+        </p>
+        <dl className="space-y-2.5">
+          {rows.map((row) => (
+            <div key={row.label} className="grid grid-cols-[72px_1fr] gap-2">
+              <dt className="text-subtle">{row.label}</dt>
+              <dd className="text-ink">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
+function PhotoSlide() {
+  return (
+    <div className="flex min-h-[248px] flex-col">
+      <WindowChrome title="perfil · sobre mim" />
+      <div className="relative flex flex-1 overflow-hidden">
+        <Image
+          src={site.photo}
+          alt={`Foto de ${site.name}`}
+          width={600}
+          height={600}
+          unoptimized
+          className="absolute inset-0 h-full w-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/75 to-transparent" />
+        <div className="relative mt-auto p-4">
+          <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-accent"
+              aria-hidden="true"
+            />
+            {site.hero.photoLabel}
+          </p>
+          <p className="mt-1.5 font-display text-lg font-semibold tracking-[-0.02em] text-ink">
+            {site.name}
+          </p>
+          <p className="mt-1 max-w-[42ch] text-[11px] leading-relaxed text-muted">
+            {site.hero.photoCaption}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function HeroCard() {
+  const [slide, setSlide] = useState<Slide>("profile");
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isTransitioningRef = useRef(false);
+  const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const startTransition = useCallback(() => {
+    if (isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
+    setIsTransitioning(true);
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    swapTimerRef.current = setTimeout(
+      () => setSlide((current) => (current === "profile" ? "photo" : "profile")),
+      reduced ? 0 : SWAP_AT_MS
+    );
+
+    endTimerRef.current = setTimeout(
+      () => {
+        isTransitioningRef.current = false;
+        setIsTransitioning(false);
+      },
+      reduced ? 200 : RAIN_DURATION_MS
+    );
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(startTransition, SLIDE_INTERVAL_MS);
+    return () => clearInterval(interval);
+  }, [startTransition]);
+
+  useEffect(
+    () => () => {
+      if (swapTimerRef.current) clearTimeout(swapTimerRef.current);
+      if (endTimerRef.current) clearTimeout(endTimerRef.current);
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (!isTransitioning) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+
+    const { width, height } = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+
+    const step = FONT_SIZE + 4;
+    const columns = Math.ceil(width / step);
+    const drops = Array.from({ length: columns }, () =>
+      Math.floor((Math.random() * height) / FONT_SIZE)
+    );
+
+    ctx.font = `${FONT_SIZE}px ui-monospace, monospace`;
+    const started = performance.now();
+    let frame = 0;
+
+    const render = (now: number) => {
+      const progress = Math.min(1, (now - started) / RAIN_DURATION_MS);
+      const envelope = Math.min(1, progress / 0.18, (1 - progress) / 0.25);
+
+      ctx.fillStyle = "rgba(8, 9, 11, 0.24)";
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = 0; i < columns; i++) {
+        const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+        const x = i * step;
+        const y = drops[i] * FONT_SIZE;
+
+        if (y <= height + FONT_SIZE) {
+          ctx.fillStyle = `rgba(200, 245, 125, ${(0.25 + Math.random() * 0.45) * envelope})`;
+          ctx.fillText(glyph, x, y);
+          ctx.fillStyle = `rgba(240, 255, 210, ${0.85 * envelope})`;
+          ctx.fillText(
+            GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+            x,
+            y - FONT_SIZE
+          );
+        }
+
+        if (y > height && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 0.7 + Math.random() * 0.6;
+      }
+
+      if (progress < 1) frame = requestAnimationFrame(render);
+      else ctx.clearRect(0, 0, width, height);
+    };
+
+    frame = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(frame);
+      ctx.clearRect(0, 0, width, height);
+    };
+  }, [isTransitioning]);
+
+  return (
+    <div className="relative flex h-64 items-center justify-center p-6 sm:p-10 lg:h-full lg:min-h-[520px]">
+      <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-70" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
+
+      <div className="relative flex w-full max-w-[380px] flex-col">
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Alternar card do perfil"
+          onClick={startTransition}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              startTransition();
+            }
+          }}
+          className="relative cursor-pointer overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm"
+        >
+          <div className="relative">
+            <div
+              className={`transition-opacity duration-500 ${
+                slide === "profile"
+                  ? "opacity-100"
+                  : "pointer-events-none opacity-0"
+              }`}
+            >
+              <ProfileSlide />
+            </div>
+            <div
+              className={`absolute inset-0 transition-opacity duration-500 ${
+                slide === "photo"
+                  ? "opacity-100"
+                  : "pointer-events-none opacity-0"
+              }`}
+            >
+              <PhotoSlide />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-line px-3.5 py-2">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span
+                className={`h-1 w-4 rounded-full transition-colors duration-300 ${
+                  slide === "profile" ? "bg-accent" : "bg-line-strong"
+                }`}
+              />
+              <span
+                className={`h-1 w-4 rounded-full transition-colors duration-300 ${
+                  slide === "photo" ? "bg-accent" : "bg-line-strong"
+                }`}
+              />
+            </div>
+            <span className="font-mono text-[9px] tracking-[0.12em] text-subtle uppercase">
+              {isTransitioning ? "decodificando..." : "clique para alternar"}
+            </span>
+          </div>
+
+          <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 h-full w-full"
+          />
+        </div>
+
+        <div className="-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:block">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
+              status
+            </span>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          </div>
+          <p className="mt-2 font-mono text-[11px] text-ink">
+            {site.status.toLowerCase()}
+          </p>
+          <div className="mt-2.5 flex items-end gap-1" aria-hidden="true">
+            {[35, 55, 42, 70, 48, 85, 62].map((height, i) => (
+              <span
+                key={i}
+                className="w-3 rounded-[1px] bg-line-strong"
+                style={{ height: `${height * 0.32}px` }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
