@@ -21,7 +21,7 @@ function ProfilePanel() {
     { label: "atuação", value: site.role },
     { label: "foco", value: site.hero.focus },
     { label: "base", value: site.location },
-    { label: "status", value: site.availability.toLowerCase() },
+    { label: "status", value: site.status.toLowerCase() },
   ];
 
   return (

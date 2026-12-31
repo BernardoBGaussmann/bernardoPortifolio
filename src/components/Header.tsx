@@ -38,8 +38,8 @@ export function Header() {
               className="animate-status h-1.5 w-1.5 rounded-full bg-accent"
               aria-hidden="true"
             />
-            <span className="hidden sm:inline">{site.availability}</span>
-            <span className="sm:hidden">Disponível</span>
+            <span className="hidden sm:inline">{site.status}</span>
+            <span className="sm:hidden">Em busca</span>
           </span>
 
           <nav aria-label="Redes sociais" className="flex items-center gap-4">

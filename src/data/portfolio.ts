@@ -8,7 +8,7 @@ export const site = {
   role: "Desenvolvedor Full Stack",
   domain: "bernardogaussmann.com.br",
   location: "Vargem Grande, Florianópolis, SC",
-  availability: "Disponível para projetos",
+  status: "Em busca de oportunidade",
   email: "bernardogaussmann@gmail.com",
   githubHandle: "@BernardoBGaussmann",
   githubUrl: "https://github.com/BernardoBGaussmann",
