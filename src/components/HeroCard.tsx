@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/data/portfolio";
 
 const SLIDE_INTERVAL_MS = 20000;
@@ -291,6 +291,16 @@ export function HeroCard() {
               {isTransitioning ? "decodificando..." : "clique para alternar"}
             </span>
           </div>
+
+          {isTransitioning ? (
+            <div
+              aria-hidden="true"
+              className="animate-card-veil pointer-events-none absolute inset-0 z-10 bg-bg"
+              style={
+                { "--veil-duration": `${rainConfig.duration}ms` } as CSSProperties
+              }
+            />
+          ) : null}
 
           <canvas
             ref={canvasRef}
