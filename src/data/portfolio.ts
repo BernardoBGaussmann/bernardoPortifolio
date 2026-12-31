@@ -17,6 +17,7 @@ export const site = {
     greeting: "Olá, eu sou",
     headline: "Bernardo Gaussmann",
     subtitle: "Desenvolvedor Full Stack · Ciência da Computação",
+    focus: "Web · arquitetura · performance",
     description:
       "Desenvolvendo aplicações web performantes, escaláveis e focadas em arquitetura sólida. Focado no ecossistema JavaScript/TypeScript, Node.js, React e infraestrutura.",
   },
