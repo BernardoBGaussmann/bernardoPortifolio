@@ -113,16 +113,16 @@ export function getMockContributionWeeks(): ContributionDay[][] {
     return seed / 4294967296;
   };
 
-  const end = new Date(Date.UTC(2026, 11, 31));
-  end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()));
+  // 53 Sunday-start weeks covering the whole year of 2026.
+  const start = new Date(Date.UTC(2026, 0, 1));
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay());
 
   const weeks: ContributionDay[][] = [];
   for (let w = 0; w < 53; w++) {
     const week: ContributionDay[] = [];
     for (let d = 0; d < 7; d++) {
-      const offset = (52 - w) * 7 + (6 - d);
-      const date = new Date(end);
-      date.setUTCDate(end.getUTCDate() - offset);
+      const date = new Date(start);
+      date.setUTCDate(start.getUTCDate() + w * 7 + d);
 
       const r = next();
       const level: ContributionDay["level"] =
