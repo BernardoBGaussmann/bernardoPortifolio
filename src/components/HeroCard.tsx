@@ -248,14 +248,14 @@ export function HeroCard() {
           className="relative cursor-pointer overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm"
         >
           <div
-            className="relative transition-[height] duration-500 ease-out"
+            className="relative transition-[height] duration-200 ease-out"
             style={{
               height:
                 slide === "photo" ? PHOTO_SLIDE_HEIGHT : PROFILE_SLIDE_HEIGHT,
             }}
           >
             <div
-              className={`absolute inset-0 transition-opacity duration-500 ${
+              className={`absolute inset-0 transition-opacity duration-200 ${
                 slide === "profile"
                   ? "opacity-100"
                   : "pointer-events-none opacity-0"
@@ -264,7 +264,7 @@ export function HeroCard() {
               <ProfileSlide />
             </div>
             <div
-              className={`absolute inset-0 transition-opacity duration-500 ${
+              className={`absolute inset-0 transition-opacity duration-200 ${
                 slide === "photo"
                   ? "opacity-100"
                   : "pointer-events-none opacity-0"
