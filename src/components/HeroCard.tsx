@@ -170,43 +170,51 @@ export function HeroCard() {
 
     const step = FONT_SIZE + 4;
     const columns = Math.ceil(width / step);
-    const drops = Array.from({ length: columns }, () =>
-      Math.floor((Math.random() * height) / FONT_SIZE)
+    const drops = Array.from(
+      { length: columns },
+      () => (Math.random() * height) / FONT_SIZE - 6
     );
 
     ctx.font = `${FONT_SIZE}px ui-monospace, monospace`;
     const started = performance.now();
+    let last = started;
     let frame = 0;
 
     const render = (now: number) => {
       const progress = Math.min(1, (now - started) / rainConfig.duration);
-      const envelope = Math.min(1, progress / 0.18, (1 - progress) / 0.25);
+      const envelope = Math.min(1, progress / 0.16, (1 - progress) / 0.28);
+      const dt = Math.min(32, now - last) / 16.67;
+      last = now;
+      const tick = Math.floor(now / 90);
 
-      ctx.fillStyle = "rgba(5, 10, 7, 0.42)";
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < columns; i++) {
-        const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
         const x = i * step;
-        const y = drops[i] * FONT_SIZE;
+        const headY = drops[i] * FONT_SIZE;
+        const trailLength = 7 + (i % 7);
 
-        if (y <= height + FONT_SIZE) {
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = `rgba(38, 255, 105, ${(0.25 + Math.random() * 0.35) * envelope})`;
+        ctx.shadowBlur = 0;
+        for (let t = trailLength; t >= 1; t--) {
+          const y = headY - t * FONT_SIZE;
+          if (y < 0 || y > height) continue;
+          const alpha = (1 - t / trailLength) * 0.75 * envelope;
+          const glyph = GLYPHS[(i * 7 + t * 13 + tick) % GLYPHS.length];
+          ctx.fillStyle = `rgba(38, 255, 105, ${alpha})`;
           ctx.fillText(glyph, x, y);
-          ctx.shadowColor = "rgba(38, 255, 105, 0.55)";
-          ctx.shadowBlur = 4;
-          ctx.fillStyle = `rgba(190, 255, 205, ${0.95 * envelope})`;
-          ctx.fillText(
-            GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-            x,
-            y - FONT_SIZE
-          );
         }
 
-        if (y > height && Math.random() > 0.975) drops[i] = 0;
-        drops[i] +=
-          (0.7 + Math.random() * 0.6) * (rainConfig.fast ? 2.2 : 1);
+        if (headY >= 0 && headY <= height) {
+          ctx.shadowColor = "rgba(38, 255, 105, 0.7)";
+          ctx.shadowBlur = 6;
+          ctx.fillStyle = `rgba(210, 255, 225, ${envelope})`;
+          ctx.fillText(GLYPHS[(i * 11 + tick) % GLYPHS.length], x, headY);
+        }
+
+        drops[i] += (0.9 + (i % 5) * 0.2) * (rainConfig.fast ? 2.2 : 1) * dt;
+        if (headY - trailLength * FONT_SIZE > height) {
+          drops[i] = -Math.random() * 8;
+        }
       }
 
       if (progress < 1) frame = requestAnimationFrame(render);
