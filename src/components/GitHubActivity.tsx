@@ -56,7 +56,7 @@ export function GitHubActivity() {
   return (
     <Section
       id="github"
-      index="03"
+      index="01"
       label="Atividade no GitHub"
       compact
       aside={

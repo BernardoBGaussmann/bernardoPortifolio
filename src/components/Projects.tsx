@@ -34,7 +34,7 @@ export function Projects() {
   return (
     <Section
       id="projetos"
-      index="01"
+      index="02"
       label="Projetos em destaque"
       aside={`0${projects.length} selecionados`}
     >

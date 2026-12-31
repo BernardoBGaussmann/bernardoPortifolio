@@ -3,7 +3,7 @@ import { Section } from "./Section";
 
 export function Experience() {
   return (
-    <Section id="trajetoria" index="02" label="Experiência & Formação" aside="Trajetória">
+    <Section id="trajetoria" index="03" label="Experiência & Formação" aside="Trajetória">
       <div className="grid gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:gap-0">
         <div className="lg:pr-10">
           <h3 className="font-mono text-[10px] tracking-[0.18em] text-subtle uppercase">
