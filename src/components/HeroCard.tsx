@@ -182,7 +182,7 @@ export function HeroCard() {
       const progress = Math.min(1, (now - started) / rainConfig.duration);
       const envelope = Math.min(1, progress / 0.18, (1 - progress) / 0.25);
 
-      ctx.fillStyle = "rgba(5, 12, 8, 0.24)";
+      ctx.fillStyle = "rgba(5, 10, 7, 0.42)";
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < columns; i++) {
@@ -192,11 +192,11 @@ export function HeroCard() {
 
         if (y <= height + FONT_SIZE) {
           ctx.shadowBlur = 0;
-          ctx.fillStyle = `rgba(38, 255, 105, ${(0.35 + Math.random() * 0.5) * envelope})`;
+          ctx.fillStyle = `rgba(38, 255, 105, ${(0.25 + Math.random() * 0.35) * envelope})`;
           ctx.fillText(glyph, x, y);
-          ctx.shadowColor = "rgba(38, 255, 105, 0.8)";
-          ctx.shadowBlur = 8;
-          ctx.fillStyle = `rgba(205, 255, 220, ${0.95 * envelope})`;
+          ctx.shadowColor = "rgba(38, 255, 105, 0.55)";
+          ctx.shadowBlur = 4;
+          ctx.fillStyle = `rgba(190, 255, 205, ${0.95 * envelope})`;
           ctx.fillText(
             GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
             x,
