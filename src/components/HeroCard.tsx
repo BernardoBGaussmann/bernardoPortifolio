@@ -272,7 +272,7 @@ export function HeroCard() {
   }, [isTransitioning, rainConfig]);
 
   return (
-    <div className="relative flex h-64 items-center justify-center p-6 sm:p-10 lg:h-full lg:min-h-[520px]">
+    <div className="relative flex items-center justify-center px-5 pt-10 pb-20 sm:px-10 sm:pt-14 sm:pb-24 lg:h-full lg:min-h-[520px] lg:py-10">
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-70" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
 
