@@ -11,8 +11,7 @@ export const site = {
   location: "Vargem Grande, Florianópolis, SC",
   status: "Em busca de oportunidade",
   email: "bernardogaussmann@gmail.com",
-  // Replace with a real portrait in /public (e.g. /profile.jpg).
-  photo: "/profile-photo.svg",
+  photo: "/profile.jpg",
   // International format, digits only: 55 + DDD 48 + 99109-3355.
   whatsapp: "5548991093355",
   defaultContactMessage:
