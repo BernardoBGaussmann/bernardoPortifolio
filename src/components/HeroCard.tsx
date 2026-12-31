@@ -282,6 +282,9 @@ export function HeroCard() {
           tabIndex={0}
           aria-label="Alternar card do perfil"
           onMouseEnter={() => setIsHovered(true)}
+          onMouseMove={() => {
+            if (!isHovered) setIsHovered(true);
+          }}
           onMouseLeave={() => setIsHovered(false)}
           onClick={() => {
             resetCountdown();
