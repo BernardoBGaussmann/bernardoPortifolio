@@ -68,18 +68,11 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    role: "Desenvolvedor Full Stack",
-    company: "Empresa de Exemplo",
-    period: "2024 — Atual",
+    role: "Desenvolvedor Autônomo",
+    company: "Projetos independentes",
+    period: "2026 — Atual",
     summary:
-      "Atuação em arquitetura e desenvolvimento de aplicações web, APIs e integrações com foco em performance e escalabilidade.",
-  },
-  {
-    role: "Estagiário de Desenvolvimento",
-    company: "Outra Empresa",
-    period: "2022 — 2024",
-    summary:
-      "Desenvolvimento de interfaces e serviços backend, automação de processos e apoio à infraestrutura de deploy.",
+      "Desenvolvimento de aplicações web e projetos próprios de forma independente, com foco em arquitetura, APIs e interfaces.",
   },
 ];
 
