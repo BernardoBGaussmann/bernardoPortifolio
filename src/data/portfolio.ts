@@ -92,8 +92,8 @@ export type Education = {
 export const education: Education[] = [
   {
     course: "Ciência da Computação",
-    institution: "Universidade Exemplo",
-    period: "2020 — 2024",
+    institution: "UNISUL",
+    period: "2023 — 2026",
   },
 ];
 
