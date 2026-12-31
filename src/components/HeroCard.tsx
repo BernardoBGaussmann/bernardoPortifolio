@@ -299,13 +299,11 @@ export function HeroCard() {
           }}
           className="relative cursor-pointer overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm"
         >
-          <div
-            className="h-[3px] w-full bg-line-strong/80 transition-opacity duration-200"
-            aria-hidden="true"
-          >
+          <div className="h-[3px] w-full" aria-hidden="true">
             <span
               ref={progressRef}
-              className={`block h-full w-full origin-left scale-x-0 bg-accent shadow-[0_0_10px_color-mix(in_srgb,var(--color-accent)_70%,transparent)] transition-opacity duration-200 ${
+              style={{ width: "0%" }}
+              className={`block h-full bg-accent shadow-[0_0_10px_color-mix(in_srgb,var(--color-accent)_70%,transparent)] transition-opacity duration-200 ${
                 isTransitioning ? "opacity-0" : "opacity-100"
               }`}
             />
