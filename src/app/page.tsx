@@ -12,9 +12,9 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
+        <GitHubActivity />
         <Projects />
         <Experience />
-        <GitHubActivity />
         <Contact />
       </main>
       <Footer />
