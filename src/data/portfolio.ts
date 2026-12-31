@@ -36,7 +36,8 @@ export type Project = {
   name: string;
   description: string;
   stack: string[];
-  previewImage: string;
+  previewImage?: string;
+  previewText?: string;
   demoUrl?: string;
   repoUrl?: string;
 };
@@ -44,26 +45,28 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "watchmods-ecommerce",
-    description: "E-commerce completo para modding e customização de relógios.",
-    stack: ["React", "Vite", "Fastify", "Supabase", "PostgreSQL"],
-    previewImage: "/projects/placeholder.svg",
-    demoUrl: "https://example.com/watchmods",
+    description:
+      "E-commerce educacional de relógios: catálogo, carrinho e checkout com painel administrativo.",
+    stack: ["React 19", "Vite", "Fastify", "Supabase", "PostgreSQL"],
+    previewImage: "/projects/watchmods-ecommerce.webp",
     repoUrl: "https://github.com/BernardoBGaussmann/watchmods-ecommerce",
   },
   {
     name: "NetPulse",
-    description: "Monitor de latência e estabilidade de rede em tempo real.",
-    stack: ["JavaScript", "Fetch API", "Tailwind CSS", "Chart.js"],
-    previewImage: "/projects/placeholder.svg",
-    demoUrl: "https://example.com/netpulse",
-    repoUrl: "https://github.com/BernardoBGaussmann/NetPulse",
+    description:
+      "Monitor de disponibilidade de sites e APIs direto no navegador, sem dependências.",
+    stack: ["HTML5", "CSS3", "JavaScript", "ES Modules"],
+    previewText:
+      "Cadastre serviços e acompanhe o status em tempo real com o tempo de resposta em milissegundos. As checagens rodam automaticamente a cada 30 segundos, com contagem regressiva, pausa/retomada, atualização manual e fallback no-cors para sites que bloqueiam CORS. Os serviços ficam salvos no localStorage, sem build nem bibliotecas externas.",
+    repoUrl: "https://github.com/BernardoBGaussmann/Net-Status",
   },
   {
     name: "inventoryManagementSystem",
-    description: "Sistema de gestão e controle de estoque com dashboard.",
-    stack: ["Node.js", "Express", "PostgreSQL", "Tailwind CSS"],
-    previewImage: "/projects/placeholder.svg",
-    demoUrl: "https://example.com/inventory",
+    description:
+      "Aplicação web para cadastro, busca e controle de estoque de produtos.",
+    stack: ["HTML5", "CSS3", "JavaScript", "ES Modules"],
+    previewText:
+      "Cadastre produtos com nome, preço, quantidade e ID único automático, com prevenção de duplicatas e remoção por ID. O estoque recalcula subtotais em tempo real numa interface responsiva, organizada em módulos ES nativos sem frameworks.",
     repoUrl: "https://github.com/BernardoBGaussmann/inventoryManagementSystem",
   },
 ];
