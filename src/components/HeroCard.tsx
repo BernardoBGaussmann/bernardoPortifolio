@@ -9,8 +9,6 @@ const RAIN_DURATION_MS = 1600;
 const SWAP_AT_MS = 800;
 const FAST_RAIN_DURATION_MS = 750;
 const FAST_SWAP_AT_MS = 340;
-const PROFILE_SLIDE_HEIGHT = 248;
-const PHOTO_SLIDE_HEIGHT = 336;
 const FONT_SIZE = 12;
 const GLYPHS =
   "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/{}[]";
@@ -313,11 +311,9 @@ export function HeroCard() {
           </div>
 
           <div
-            className="relative transition-[height] duration-200 ease-out"
-            style={{
-              height:
-                slide === "photo" ? PHOTO_SLIDE_HEIGHT : PROFILE_SLIDE_HEIGHT,
-            }}
+            className={`relative h-[280px] transition-[height] duration-200 ease-out lg:h-[248px] ${
+              slide === "photo" ? "lg:h-[336px]" : ""
+            }`}
           >
             <div
               className={`absolute inset-0 transition-opacity duration-200 ${
