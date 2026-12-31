@@ -11,8 +11,8 @@ export const site = {
   location: "Vargem Grande, Florianópolis, SC",
   status: "Em busca de oportunidade",
   email: "bernardogaussmann@gmail.com",
-  // Replace with your number in international format, digits only (e.g. 5548999999999).
-  whatsapp: "",
+  // International format, digits only: 55 + DDD 48 + 99109-3355.
+  whatsapp: "5548991093355",
   defaultContactMessage:
     "Olá Bernardo, vi seu portfólio e gostei do seu trabalho. Gostaria de conversar!",
   githubHandle: "@BernardoBGaussmann",
