@@ -36,7 +36,7 @@ export type Project = {
   name: string;
   description: string;
   stack: string[];
-  previewImage?: string;
+  previewImages?: string[];
   previewText?: string;
   demoUrl?: string;
   repoUrl?: string;
@@ -48,7 +48,10 @@ export const projects: Project[] = [
     description:
       "E-commerce educacional de relógios: catálogo, carrinho e checkout com painel administrativo.",
     stack: ["React 19", "Vite", "Fastify", "Supabase", "PostgreSQL"],
-    previewImage: "/projects/watchmods-ecommerce.webp",
+    previewImages: [
+      "/projects/watchmods-ecommerce.webp",
+      "/projects/watchmods-checkout.webp",
+    ],
     repoUrl: "https://github.com/BernardoBGaussmann/watchmods-ecommerce",
   },
   {
