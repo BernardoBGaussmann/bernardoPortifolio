@@ -92,7 +92,7 @@ export const experience: Experience[] = [
   {
     role: "Desenvolvedor Autônomo",
     company: "Projetos independentes",
-    period: "2026 — Atual",
+    period: "2024 — 2026",
     summary:
       "Desenvolvimento de aplicações web e projetos próprios de forma independente, com foco em arquitetura, APIs e interfaces.",
   },
