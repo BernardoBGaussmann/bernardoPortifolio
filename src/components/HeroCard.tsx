@@ -261,7 +261,14 @@ export function HeroCard() {
           />
         </div>
 
-        <div className="-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:block">
+        <div
+          aria-hidden={slide !== "profile"}
+          className={`-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-opacity duration-300 sm:block ${
+            slide === "profile"
+              ? "opacity-100"
+              : "pointer-events-none opacity-0"
+          }`}
+        >
           <div className="flex items-center justify-between">
             <span className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
               status
