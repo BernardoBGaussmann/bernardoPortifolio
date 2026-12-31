@@ -109,6 +109,8 @@ export async function getGitHubActivity(): Promise<GitHubActivityData | null> {
         }))
       );
 
+    if (weeks.length === 0) return null;
+
     const languageCounts = new Map<string, number>();
     for (const repo of user?.repositories?.nodes ?? []) {
       const language = repo.primaryLanguage?.name;
