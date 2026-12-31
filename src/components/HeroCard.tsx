@@ -100,6 +100,7 @@ function PhotoSlide() {
 export function HeroCard() {
   const [slide, setSlide] = useState<Slide>("profile");
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [rainConfig, setRainConfig] = useState<RainConfig>({
     duration: RAIN_DURATION_MS,
@@ -107,6 +108,8 @@ export function HeroCard() {
     fast: false,
   });
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const remainingRef = useRef(SLIDE_INTERVAL_MS);
   const isTransitioningRef = useRef(false);
   const swapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -251,6 +254,18 @@ export function HeroCard() {
           }}
           className="relative cursor-pointer overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm"
         >
+          <div
+            className="h-[2px] w-full bg-line transition-opacity duration-200"
+            aria-hidden="true"
+          >
+            <span
+              ref={progressRef}
+              className={`block h-full w-full origin-left scale-x-0 bg-accent transition-opacity duration-200 ${
+                isTransitioning ? "opacity-0" : "opacity-100"
+              }`}
+            />
+          </div>
+
           <div
             className="relative transition-[height] duration-200 ease-out"
             style={{
