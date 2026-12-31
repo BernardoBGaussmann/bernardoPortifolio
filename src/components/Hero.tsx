@@ -1,6 +1,7 @@
 import { site } from "@/data/portfolio";
 import { ContactDialog } from "./ContactDialog";
 import { HeroCard } from "./HeroCard";
+import { QuickFactsCard } from "./QuickFactsCard";
 
 function ArrowUpRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -76,7 +77,12 @@ export function Hero() {
           </div>
 
           <div className="border-t border-line lg:border-t-0 lg:border-l">
-            <HeroCard />
+            <div className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-3 px-5 pt-10 pb-12 sm:px-10 sm:pt-14 sm:pb-16 lg:block lg:p-0">
+              <HeroCard />
+              <div className="lg:hidden">
+                <QuickFactsCard />
+              </div>
+            </div>
           </div>
         </div>
       </div>
