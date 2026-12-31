@@ -43,14 +43,17 @@ function ProfileSlide() {
   return (
     <div className="flex h-full flex-col">
       <WindowChrome title="perfil · ficha técnica" />
-      <div className="px-4 py-4 font-mono text-[11px]">
+      <div className="px-4 py-4 font-mono text-[10px] sm:text-[11px]">
         <p className="mb-3 flex items-center gap-1.5 text-accent" aria-hidden="true">
           <span>&gt;</span>
           <span className="animate-caret inline-block h-3.5 w-1.5 bg-accent" />
         </p>
         <dl className="space-y-2.5">
           {rows.map((row) => (
-            <div key={row.label} className="grid grid-cols-[72px_1fr] gap-2">
+            <div
+              key={row.label}
+              className="grid grid-cols-[54px_1fr] gap-2 sm:grid-cols-[72px_1fr]"
+            >
               <dt className="text-subtle">{row.label}</dt>
               <dd className="text-ink">{row.value}</dd>
             </div>
@@ -65,8 +68,8 @@ function PhotoSlide() {
   return (
     <div className="flex h-full flex-col">
       <WindowChrome title="perfil · sobre mim" />
-      <div className="flex flex-1 overflow-hidden">
-        <div className="relative w-[150px] shrink-0 overflow-hidden border-r border-line">
+      <div className="flex flex-1 flex-col overflow-hidden sm:flex-row">
+        <div className="relative h-28 w-full shrink-0 overflow-hidden border-b border-line sm:h-auto sm:w-[150px] sm:border-r sm:border-b-0">
           <Image
             src={site.photo}
             alt={`Foto de ${site.name}`}
@@ -272,7 +275,7 @@ export function HeroCard() {
   }, [isTransitioning, rainConfig]);
 
   return (
-    <div className="relative flex items-center justify-center px-5 pt-10 pb-20 sm:px-10 sm:pt-14 sm:pb-24 lg:h-full lg:min-h-[520px] lg:py-10">
+    <div className="relative flex w-full items-start justify-start lg:h-full lg:min-h-[520px] lg:items-center lg:justify-center">
       <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-70" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
 
@@ -376,7 +379,7 @@ export function HeroCard() {
 
         <div
           aria-hidden={slide !== "profile"}
-          className={`-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-opacity duration-300 sm:block ${
+          className={`-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm transition-opacity duration-300 lg:block ${
             slide === "profile"
               ? "opacity-100"
               : "pointer-events-none opacity-0"
