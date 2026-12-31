@@ -65,7 +65,7 @@ function ProfilePanel() {
             </span>
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           </div>
-          <p className="mt-2 font-mono text-[11px] text-ink">open to work</p>
+          <p className="mt-2 font-mono text-[11px] text-ink">aberto a projetos</p>
           <div className="mt-2.5 flex items-end gap-1" aria-hidden="true">
             {[35, 55, 42, 70, 48, 85, 62].map((height, i) => (
               <span
