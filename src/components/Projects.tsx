@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/portfolio";
 import { Section } from "./Section";
 
@@ -36,6 +36,26 @@ function ExternalLink({
 
 export function Projects() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openDrawer = (index: number) => {
+    clearCloseTimer();
+    setActiveIndex(index);
+  };
+
+  const closeDrawer = () => {
+    clearCloseTimer();
+    setActiveIndex(null);
+  };
+
+  useEffect(() => clearCloseTimer, []);
 
   return (
     <Section
@@ -44,32 +64,28 @@ export function Projects() {
       label="Projetos em destaque"
       aside={`0${projects.length} selecionados`}
     >
-      <div
-        className="divide-y divide-line"
-        onMouseLeave={() => setActiveIndex(null)}
-      >
+      <div className="divide-y divide-line" onMouseLeave={closeDrawer}>
         {projects.map((project, i) => {
           const isOpen = activeIndex === i;
 
           return (
             <article
               key={project.name}
-              onMouseEnter={() => setActiveIndex(i)}
-              onFocus={() => setActiveIndex(i)}
+              onMouseEnter={() => openDrawer(i)}
+              onFocus={() => openDrawer(i)}
               onBlur={(event) => {
                 if (
                   !event.currentTarget.contains(
                     event.relatedTarget as Node | null
                   )
                 ) {
-                  setActiveIndex((current) =>
-                    current === i ? null : current
-                  );
+                  closeDrawer();
                 }
               }}
               onClick={(event) => {
                 if ((event.target as HTMLElement).closest("a")) return;
-                setActiveIndex(isOpen ? null : i);
+                if (isOpen) closeDrawer();
+                else openDrawer(i);
               }}
               className="group relative transition-colors hover:bg-elevated/50"
             >
