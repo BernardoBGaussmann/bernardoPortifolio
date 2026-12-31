@@ -137,15 +137,30 @@ export function Projects() {
               >
                 <div className="overflow-hidden">
                   <div className="mb-5 ml-6 overflow-hidden rounded-[4px] border border-line-strong/80 bg-elevated p-1.5">
-                    {project.previewImage ? (
-                      <Image
-                        src={project.previewImage}
-                        alt={`Prévia de ${project.name}`}
-                        width={1200}
-                        height={480}
-                        unoptimized
-                        className="aspect-[5/2] w-full rounded-[2px] object-cover"
-                      />
+                    {project.previewImages?.length ? (
+                      <div
+                        className={`grid gap-1.5 ${
+                          project.previewImages.length > 1
+                            ? "sm:grid-cols-2"
+                            : ""
+                        }`}
+                      >
+                        {project.previewImages.map((src, index) => (
+                          <div
+                            key={src}
+                            className="overflow-hidden rounded-[2px] bg-[#f7f6f3]"
+                          >
+                            <Image
+                              src={src}
+                              alt={`Prévia ${index + 1} de ${project.name}`}
+                              width={1200}
+                              height={914}
+                              unoptimized
+                              className="h-auto w-full object-contain"
+                            />
+                          </div>
+                        ))}
+                      </div>
                     ) : project.previewText ? (
                       <div className="grid-backdrop rounded-[2px] px-5 py-5 sm:px-7 sm:py-6">
                         <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-accent uppercase">
