@@ -36,9 +36,10 @@ export type Project = {
   name: string;
   description: string;
   stack: string[];
+  url: string;
+  urlLabel: string;
   previewImages?: string[];
   previewText?: string;
-  demoUrl?: string;
   repoUrl?: string;
 };
 
@@ -48,6 +49,8 @@ export const projects: Project[] = [
     description:
       "E-commerce educacional de relógios: catálogo, carrinho e checkout com painel administrativo.",
     stack: ["React 19", "Vite", "Fastify", "Supabase", "PostgreSQL"],
+    url: "https://watchmodsbr.bernardogaussmann.com.br",
+    urlLabel: "Acessar e-commerce",
     previewImages: [
       "/projects/watchmods-ecommerce.webp",
       "/projects/watchmods-checkout.webp",
@@ -59,6 +62,8 @@ export const projects: Project[] = [
     description:
       "Monitor de disponibilidade de sites e APIs direto no navegador, sem dependências.",
     stack: ["HTML5", "CSS3", "JavaScript", "ES Modules"],
+    url: "https://github.com/BernardoBGaussmann/Net-Status",
+    urlLabel: "GitHub",
     previewText:
       "Cadastre serviços e acompanhe o status em tempo real com o tempo de resposta em milissegundos. As checagens rodam automaticamente a cada 30 segundos, com contagem regressiva, pausa/retomada, atualização manual e fallback no-cors para sites que bloqueiam CORS. Os serviços ficam salvos no localStorage, sem build nem bibliotecas externas.",
     repoUrl: "https://github.com/BernardoBGaussmann/Net-Status",
@@ -68,6 +73,8 @@ export const projects: Project[] = [
     description:
       "Aplicação web para cadastro, busca e controle de estoque de produtos.",
     stack: ["HTML5", "CSS3", "JavaScript", "ES Modules"],
+    url: "https://github.com/BernardoBGaussmann/inventoryManagementSystem",
+    urlLabel: "GitHub",
     previewText:
       "Cadastre produtos com nome, preço, quantidade e ID único automático, com prevenção de duplicatas e remoção por ID. O estoque recalcula subtotais em tempo real numa interface responsiva, organizada em módulos ES nativos sem frameworks.",
     repoUrl: "https://github.com/BernardoBGaussmann/inventoryManagementSystem",
