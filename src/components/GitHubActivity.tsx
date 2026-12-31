@@ -29,9 +29,14 @@ export function GitHubActivity() {
 
   const monthMarkers = weeks
     .map((week, index) => {
-      const month = Number(week[0].date.slice(5, 7)) - 1;
-      return { index, month };
+      const midweek = week[3].date;
+      return {
+        index,
+        year: Number(midweek.slice(0, 4)),
+        month: Number(midweek.slice(5, 7)) - 1,
+      };
     })
+    .filter(({ year }) => year === 2026)
     .filter(({ index, month }, i, all) => i === 0 || month !== all[i - 1].month)
     .map(({ index, month }) => ({ index, label: MONTHS[month] }));
 
