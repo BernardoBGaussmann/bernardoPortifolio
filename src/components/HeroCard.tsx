@@ -69,7 +69,7 @@ function PhotoSlide() {
           unoptimized
           className="absolute inset-0 h-full w-full object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/75 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08090b] via-[#08090b]/55 to-transparent" />
         <div className="relative mt-auto p-4">
           <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
             <span
