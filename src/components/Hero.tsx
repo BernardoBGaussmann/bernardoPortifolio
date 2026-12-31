@@ -1,5 +1,6 @@
 import { site } from "@/data/portfolio";
 import { ContactDialog } from "./ContactDialog";
+import { HeroCard } from "./HeroCard";
 
 function ArrowUpRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
   return (
@@ -13,74 +14,6 @@ function ArrowUpRight({ className = "h-3.5 w-3.5" }: { className?: string }) {
     >
       <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
     </svg>
-  );
-}
-
-function ProfilePanel() {
-  const rows = [
-    { label: "nome", value: site.name },
-    { label: "atuação", value: site.role },
-    { label: "foco", value: site.hero.focus },
-    { label: "base", value: site.location },
-    { label: "status", value: site.status.toLowerCase() },
-  ];
-
-  return (
-    <div className="relative flex h-64 items-center justify-center p-6 sm:p-10 lg:h-full lg:min-h-[520px]">
-      <div className="pointer-events-none absolute inset-0 grid-backdrop opacity-70" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
-
-      <div className="relative flex w-full max-w-[380px] flex-col">
-        <div className="overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm">
-          <div className="flex items-center justify-between border-b border-line px-3.5 py-2.5">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-line-strong" />
-              <span className="h-2 w-2 rounded-full bg-line-strong" />
-              <span className="h-2 w-2 rounded-full bg-line-strong" />
-            </div>
-            <span className="font-mono text-[10px] text-subtle">
-              perfil · ficha técnica
-            </span>
-          </div>
-
-          <div className="px-4 py-4 font-mono text-[11px]">
-            <p className="mb-3 flex items-center gap-1.5 text-accent" aria-hidden="true">
-              <span>&gt;</span>
-              <span className="animate-caret inline-block h-3.5 w-1.5 bg-accent" />
-            </p>
-            <dl className="space-y-2.5">
-              {rows.map((row) => (
-                <div key={row.label} className="grid grid-cols-[72px_1fr] gap-2">
-                  <dt className="text-subtle">{row.label}</dt>
-                  <dd className="text-ink">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-
-        <div className="-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:block">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
-              status
-            </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          </div>
-          <p className="mt-2 font-mono text-[11px] text-ink">
-            {site.status.toLowerCase()}
-          </p>
-          <div className="mt-2.5 flex items-end gap-1" aria-hidden="true">
-            {[35, 55, 42, 70, 48, 85, 62].map((height, i) => (
-              <span
-                key={i}
-                className="w-3 rounded-[1px] bg-line-strong"
-                style={{ height: `${height * 0.32}px` }}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -143,7 +76,7 @@ export function Hero() {
           </div>
 
           <div className="border-t border-line lg:border-t-0 lg:border-l">
-            <ProfilePanel />
+            <HeroCard />
           </div>
         </div>
       </div>
