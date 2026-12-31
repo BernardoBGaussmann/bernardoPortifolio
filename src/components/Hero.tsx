@@ -58,14 +58,16 @@ function ProfilePanel() {
           </div>
         </div>
 
-        <div className="-mt-3 ml-auto hidden w-44 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:block">
+        <div className="-mt-3 ml-auto hidden w-48 rounded-md border border-line-strong/70 bg-elevated/95 p-3 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur-sm sm:block">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[9px] tracking-[0.14em] text-muted uppercase">
               status
             </span>
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           </div>
-          <p className="mt-2 font-mono text-[11px] text-ink">aberto a projetos</p>
+          <p className="mt-2 font-mono text-[11px] text-ink">
+            {site.status.toLowerCase()}
+          </p>
           <div className="mt-2.5 flex items-end gap-1" aria-hidden="true">
             {[35, 55, 42, 70, 48, 85, 62].map((height, i) => (
               <span
