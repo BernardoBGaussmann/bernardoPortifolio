@@ -1,6 +1,9 @@
 import { site } from "@/data/portfolio";
 import { Section } from "./Section";
 
+const displayUrl = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
 const links = [
   {
     label: "E-mail",
@@ -10,13 +13,13 @@ const links = [
   },
   {
     label: "GitHub",
-    value: "github.com/BernardoBGaussmann",
+    value: displayUrl(site.githubUrl),
     href: site.githubUrl,
     external: true,
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/bernardogaussmann",
+    value: displayUrl(site.linkedinUrl),
     href: site.linkedinUrl,
     external: true,
   },
