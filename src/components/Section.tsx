@@ -7,6 +7,7 @@ type SectionProps = {
   aside?: ReactNode;
   children: ReactNode;
   className?: string;
+  compact?: boolean;
 };
 
 export function Section({
@@ -16,6 +17,7 @@ export function Section({
   aside,
   children,
   className = "",
+  compact = false,
 }: SectionProps) {
   return (
     <section id={id} className={`border-t border-line scroll-mt-16 ${className}`}>
@@ -32,7 +34,15 @@ export function Section({
             <div className="font-mono text-[11px] text-muted">{aside}</div>
           ) : null}
         </div>
-        <div className="px-5 py-8 sm:px-10 sm:py-10">{children}</div>
+        <div
+          className={
+            compact
+              ? "px-5 py-5 sm:px-10 sm:py-6"
+              : "px-5 py-8 sm:px-10 sm:py-10"
+          }
+        >
+          {children}
+        </div>
       </div>
     </section>
   );
