@@ -163,7 +163,7 @@ export function HeroCard() {
   }, []);
 
   useEffect(() => {
-    if (isHovered) return;
+    if (isHovered || isTransitioning) return;
     let last = performance.now();
     let raf = 0;
 
@@ -187,7 +187,7 @@ export function HeroCard() {
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [isHovered, startTransition]);
+  }, [isHovered, isTransitioning, startTransition]);
 
   useEffect(
     () => () => {
