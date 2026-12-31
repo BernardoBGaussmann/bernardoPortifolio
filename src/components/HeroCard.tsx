@@ -9,6 +9,8 @@ const RAIN_DURATION_MS = 1600;
 const SWAP_AT_MS = 800;
 const FAST_RAIN_DURATION_MS = 750;
 const FAST_SWAP_AT_MS = 340;
+const PROFILE_SLIDE_HEIGHT = 248;
+const PHOTO_SLIDE_HEIGHT = 336;
 const FONT_SIZE = 12;
 const GLYPHS =
   "アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF<>/{}[]";
@@ -39,7 +41,7 @@ function ProfileSlide() {
   ];
 
   return (
-    <div className="flex min-h-[248px] flex-col">
+    <div className="flex h-full flex-col">
       <WindowChrome title="perfil · ficha técnica" />
       <div className="px-4 py-4 font-mono text-[11px]">
         <p className="mb-3 flex items-center gap-1.5 text-accent" aria-hidden="true">
@@ -61,10 +63,10 @@ function ProfileSlide() {
 
 function PhotoSlide() {
   return (
-    <div className="flex min-h-[248px] flex-col">
+    <div className="flex h-full flex-col">
       <WindowChrome title="perfil · sobre mim" />
       <div className="flex flex-1 overflow-hidden">
-        <div className="relative w-[140px] shrink-0 overflow-hidden border-r border-line">
+        <div className="relative w-[150px] shrink-0 overflow-hidden border-r border-line">
           <Image
             src={site.photo}
             alt={`Foto de ${site.name}`}
@@ -237,9 +239,15 @@ export function HeroCard() {
           }}
           className="relative cursor-pointer overflow-hidden rounded-lg border border-line-strong/80 bg-surface/90 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.9),0_0_50px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] backdrop-blur-sm"
         >
-          <div className="relative">
+          <div
+            className="relative transition-[height] duration-500 ease-out"
+            style={{
+              height:
+                slide === "photo" ? PHOTO_SLIDE_HEIGHT : PROFILE_SLIDE_HEIGHT,
+            }}
+          >
             <div
-              className={`transition-opacity duration-500 ${
+              className={`absolute inset-0 transition-opacity duration-500 ${
                 slide === "profile"
                   ? "opacity-100"
                   : "pointer-events-none opacity-0"
