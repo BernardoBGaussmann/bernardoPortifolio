@@ -38,7 +38,11 @@ Para ativar:
 
 Sem `GITHUB_TOKEN`, ou se a API falhar, a página continua funcionando com os dados mockados e o selo `MOCK` — nunca quebra o build. O token nunca é enviado ao browser (a busca acontece num Server Component).
 
+## Botão "Falar Comigo"
+
+Abre um modal com campo de mensagem e dois atalhos: `mailto:` para e-mail e `wa.me` para WhatsApp (com DDI + DDD + número em `site.whatsapp` em `src/data/portfolio.ts`). Se o campo estiver vazio, ambos usam `site.defaultContactMessage`.
+
 ## Próximos passos
 
-1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (nome, bio, projetos, experiência, formação e `previewImage` de cada projeto).
+1. Substituir os mocks em `src/data/portfolio.ts` pelos dados reais (projetos e `previewImage` de cada projeto).
 2. Ajustar tipografia, cores e hierarquia a partir da versão visual.
