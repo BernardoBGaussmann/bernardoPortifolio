@@ -25,7 +25,7 @@ const LEVEL_COLORS = [
 ];
 
 export function GitHubActivity() {
-  const weeks = getMockContributionWeeks();
+  const weeks = getMockContributionWeeks(26);
 
   const monthMarkers = weeks
     .map((week, index) => {
@@ -43,9 +43,9 @@ export function GitHubActivity() {
   const stats = [
     {
       value: new Intl.NumberFormat("pt-BR").format(
-        githubActivity.contributionsLastYear
+        githubActivity.contributionsLastSixMonths
       ),
-      label: "contribuições no último ano",
+      label: "contribuições nos últimos 6 meses",
     },
     {
       value: String(githubActivity.publicRepos),
@@ -69,21 +69,21 @@ export function GitHubActivity() {
       }
     >
       <div className="overflow-hidden rounded-[3px] border border-line bg-surface/40">
-        <div className="overflow-x-auto px-4 py-3.5 sm:px-5">
-          <div className="mx-auto w-max min-w-[560px]">
-            <div className="relative mb-1.5 ml-7 h-3.5">
+        <div className="overflow-x-auto px-5 py-6">
+          <div className="mx-auto w-max min-w-[430px]">
+            <div className="relative mb-2 ml-8 h-4">
               {monthMarkers.map(({ index, label }) => (
                 <span
                   key={`${label}-${index}`}
-                  className="absolute top-0 font-mono text-[9px] text-subtle"
-                  style={{ left: `${index * 10}px` }}
+                  className="absolute top-0 font-mono text-[10px] text-subtle"
+                  style={{ left: `${index * 15}px` }}
                 >
                   {label}
                 </span>
               ))}
             </div>
-            <div className="flex gap-[2px]">
-              <div className="mr-2 flex w-5 flex-col justify-between py-[1px] font-mono text-[8px] text-subtle">
+            <div className="flex gap-[3px]">
+              <div className="mr-2 flex w-6 flex-col justify-between py-[1px] font-mono text-[9px] text-subtle">
                 <span />
                 <span>Seg</span>
                 <span />
@@ -93,18 +93,18 @@ export function GitHubActivity() {
                 <span />
               </div>
               <div
-                className="flex gap-[2px]"
+                className="flex gap-[3px]"
                 role="img"
-                aria-label={`Mapa de contribuições do GitHub: ${githubActivity.contributionsLastYear} contribuições no último ano`}
+                aria-label={`Mapa de contribuições do GitHub nos últimos 6 meses: ${githubActivity.contributionsLastSixMonths} contribuições`}
               >
                 {weeks.map((week, w) => (
-                  <div key={w} className="flex flex-col gap-[2px]">
+                  <div key={w} className="flex flex-col gap-[3px]">
                     {week.map((day) => (
                       <span
                         key={day.date}
                         title={`${day.count} contribuições em ${day.date}`}
                         aria-hidden="true"
-                        className="h-[8px] w-[8px] rounded-[1px] transition-transform hover:scale-125"
+                        className="h-3 w-3 rounded-[2px] transition-transform hover:scale-125"
                         style={{ backgroundColor: LEVEL_COLORS[day.level] }}
                       />
                     ))}
@@ -115,23 +115,15 @@ export function GitHubActivity() {
           </div>
         </div>
 
-        <div className="grid divide-y divide-line border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="grid divide-y divide-line border-t border-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           {stats.map((stat) => (
-            <div key={stat.label} className="px-4 py-3 sm:px-5">
-              <span className="font-display text-base font-semibold text-ink">
+            <div key={stat.label} className="px-5 py-4">
+              <span className="font-display text-lg font-semibold text-ink">
                 {stat.value}
               </span>
-              <span className="ml-2 text-[11px] text-muted">{stat.label}</span>
+              <span className="ml-2 text-[12px] text-muted">{stat.label}</span>
             </div>
           ))}
-          <div className="px-4 py-3 sm:px-5">
-            <span className="font-mono text-[10px] text-muted">
-              Top:{" "}
-              <span className="text-ink">
-                {githubActivity.topLanguages.join(", ")}
-              </span>
-            </span>
-          </div>
         </div>
       </div>
     </Section>
