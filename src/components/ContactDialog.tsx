@@ -109,7 +109,7 @@ export function ContactDialog() {
 
       {isOpen ? (
         <div
-          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setIsOpen(false);
           }}
@@ -118,7 +118,7 @@ export function ContactDialog() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="contact-dialog-title"
-            className="animate-dialog-in relative w-full max-w-[460px] overflow-hidden rounded-lg border border-line-strong bg-surface shadow-[0_32px_100px_-24px_rgba(0,0,0,0.95),0_0_60px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
+            className="animate-dialog-in relative max-h-[88dvh] w-full overflow-y-auto overscroll-contain rounded-t-xl border border-line-strong bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_32px_100px_-24px_rgba(0,0,0,0.95),0_0_60px_-30px_color-mix(in_srgb,var(--color-accent)_35%,transparent)] sm:max-w-[460px] sm:rounded-lg sm:pb-0"
           >
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
               <p className="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.18em] text-accent uppercase">
@@ -164,7 +164,7 @@ export function ContactDialog() {
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
                 placeholder={site.defaultContactMessage}
-                className="mt-2 w-full resize-none rounded-[3px] border border-line-strong bg-bg px-3.5 py-3 font-mono text-[12px] leading-relaxed text-ink placeholder:text-subtle focus:border-accent/60 focus:outline-none"
+                className="mt-2 w-full resize-none rounded-[3px] border border-line-strong bg-bg px-3.5 py-3 font-mono text-[16px] leading-relaxed text-ink placeholder:text-subtle focus:border-accent/60 focus:outline-none sm:text-[12px]"
               />
               <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-subtle">
                 <span>
